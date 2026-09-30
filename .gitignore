@@ -1,0 +1,30 @@
+# Large model/checkpoint files
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+
+# Large archives
+*.tar
+*.tar.gz
+*.zip
+*.gz
+
+# Pickled/model cache files
+*.pkl
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.swp
+
+# Local Python environment
+mlfold/
