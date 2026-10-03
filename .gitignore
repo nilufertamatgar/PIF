@@ -28,3 +28,4 @@ __pycache__/
 
 # Local Python environment
 mlfold/
+Datasets/train_protein_mpnn_final.csv
