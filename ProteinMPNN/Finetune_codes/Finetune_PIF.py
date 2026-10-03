@@ -243,7 +243,7 @@ def main(args):
             f"{max(positive_pool.targets):.4f}]"
         )
 
-    negative_pool = NegativeSequencePool(csv_file=args.real_negative_csv)
+    negative_pool = NegativeSequencePool(csv_file=args.synthetic_negative_csv)
     
     logger.info(f"Loaded Flip2 rows for on-the-fly pairs: {len(flip2_train_rows)}")
     
@@ -1038,7 +1038,7 @@ if __name__ == "__main__":
     argparser.add_argument("--real_pairs_per_step", type=int, default=2)
     argparser.add_argument("--onthefly_pairs_per_step", type=int, default=8)
     argparser.add_argument("--positive_pool_csv",type=str,default="/dapustor/nilufer/ProteinMPNN/flip2_data/imine_reductase_three_to_many.csv", )
-    argparser.add_argument("--real_negative_csv",type=str,default="/dapustor/nilufer/ProteinMPNN/flip2_data/inactive_seq_three_mutations.csv",)
+    argparser.add_argument("--synthetic_negative_csv",type=str,default="/dapustor/nilufer/ProteinMPNN/flip2_data/inactive_seq_three_mutations.csv",)
     argparser.add_argument("--positive_threshold",type=float,default=0.5)
     argparser.add_argument("--num_real_pairs",type=int,default=3,)
     argparser.add_argument("--esm_index_csv", type=str, default=None)

@@ -7,39 +7,35 @@
 
 set -euo pipefail
 
-DATASET="NuCB"
-PDB_PATH="/dapustor/nilufer/ProteinMPNN/NuCB/input_pdb/5OMT.pdb" #provide the pdb file path
-# PDB_PATH="/dapustor/nilufer/ProteinMPNN/flip2_data/input_5OCM_B/5OCM_chain_B.pdb" #provide the pdb file path
-# PDB_PATH="/dapustor/nilufer/ProteinMPNN/Trbp/input_pdb/8VHH.pdb" #provide the pdb file path
-# PDB_PATH="/dapustor/nilufer/ProteinMPNN/Amylase/input_pdb/1UA7.pdb" #Amylase
+DATASET="NucB"
+
+PDB_PATH="/PIF/Datasets/${DATASET}/input_pdb/1UA7.pdb" #Amylase .. replace with the respective PDB file for other datasets
 
 
 CHAINS_TO_DESIGN="A"
 
-MODEL_WEIGHTS="/dapustor/nilufer/ProteinMPNN/New_training/NuCB/Case_3_lm_01_bn001/model_weights" # change this based on the models weights
-MODEL_NAME="epoch_last"
+MODEL_WEIGHTS="/dapustor/nilufer/ProteinMPNN/vanilla_model_weights" # change this based on the models weights
+MODEL_NAME="v_48_020"
 
 ESM_FILM_TYPE="mlp"  # Options: mlp, attn_pool
 
-ESM_INDEX_CSV="/dapustor/nilufer/ProteinMPNN/esm_emb/layer33/${DATASET}/2_to_Many_embedding_index.csv"
-# ESM_INDEX_CSV="/dapustor/nilufer/ProteinMPNN/esm_emb/layer33/2_to_Many_embedding_index.csv"
-# ESM_INDEX_CSV="/dapustor/nilufer/ProteinMPNN/esm_emb/layer33/Trpb/2_to_Many_embedding_index.csv"
+ESM_INDEX_CSV="ProteinMPNN/esm_emb/layer33/${DATASET}/2_to_Many_embedding_index.csv"
 
 
 ESM_DIM=1280
-WT_FASTA="/dapustor/nilufer/ProteinMPNN/Amylase/csvs/wt_seq.fa"
+WT_FASTA="/PIF/Datasets/${DATASET}/csvs/wt_seq.fa"
 
 # One multi-sequence FASTA per split
 FASTA_FILES=(
-  "/dapustor/nilufer/ProteinMPNN/esm_emb/${DATASET}_fastas/test.fa"
-  "/dapustor/nilufer/ProteinMPNN/esm_emb/${DATASET}_fastas/train.fa"
-  "/dapustor/nilufer/ProteinMPNN/esm_emb/${DATASET}_fastas/valid.fa"
+  "PIF/ProteinMPNN/esm_emb/${DATASET}_fastas/test.fa"
+  "PIF/ProteinMPNN/esm_emb/${DATASET}_fastas/train.fa"
+  "PIF/ProteinMPNN/esm_emb/${DATASET}_fastas/valid.fa"
 )
-# The output will be saved in the directory defined by OUTPUT_BASES
+
 OUTPUT_BASES=(
-  "/dapustor/nilufer/ProteinMPNN/New_training/${DATASET}_Inference/Case_3_lm_01_${MODEL_NAME}/Test_Score_Inference"
-  "/dapustor/nilufer/ProteinMPNN/New_training/${DATASET}_Inference/Case_3_lm_01_${MODEL_NAME}/Train_Score_Inference"
-  "/dapustor/nilufer/ProteinMPNN/New_training/${DATASET}_Inference/Case_3_lm_01_${MODEL_NAME}/Valid_Score_Inference"
+  "PIF/ProteinMPNN/${DATASET}_Inference/Base_02/Test_Score_Inference"
+  "PIF/ProteinMPNN/${DATASET}_Inference/Base_02/Train_Score_Inference"
+  "PIF/ProteinMPNN/${DATASET}_Inference/Base_02/Valid_Score_Inference"
 )
 
 for i in "${!FASTA_FILES[@]}"; do
@@ -53,7 +49,7 @@ for i in "${!FASTA_FILES[@]}"; do
     echo "Output dir: $OUT_DIR"
     echo "========================================"
 
-    python /dapustor/nilufer/ProteinMPNN/New_training/FiLM_proteinmpnn_run_classify.py \
+    python PIF/ProteinMPNN/Finetune_codes/FiLM_proteinMPNN_run_classify.py \
         --path_to_model_weights "$MODEL_WEIGHTS" \
         --model_name "$MODEL_NAME" \
         --pdb_path "$PDB_PATH" \

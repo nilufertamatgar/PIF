@@ -5,17 +5,16 @@ PYTHON_BIN=python
 
 DATASET="Amylase"
 
-PROTEINMPNN="/dapustor/nilufer/ProteinMPNN/FINAL/PIF"
+BASE="/dapustor/nilufer/PIF"
 
 
-SCRIPT="${PROTEINMPNN}/Finetune_codes/Finetune_PIF.py"
+SCRIPT="${BASE}/ProteinMPNN/Finetune_codes/Finetune_PIF.py"
 
-BASE_OUT_DIR="${PROTEINMPNN}/${DATASET}/2_to_Many"
+BASE_OUT_DIR="${BASE}/${DATASET}/2_to_Many"
 
-CSV_PATH_TRAIN="${PROTEINMPNN}/Datasets/Amylase/csvs/base_two_to_many.csv"
+CSV_PATH_TRAIN="${BASE}/Datasets/Amylase/csvs/base_two_to_many.csv"
 
-POSITIVE_POOL_CSV="${PROTEINMPNN}/Datasets/Amylase/csvs/base_two_to_many.csv"
-REAL_NEGATIVE_CSV="${PROTEINMPNN}/Datasets/Amylase/csvs/two_to_many_wt_seq_most_common_inactive_mut.csv"
+SYNTHETIC_NEGATIVE_CSV="${BASE}/Datasets/Amylase/csvs/Synthetic_neg.csv"
 
 # ---------- ESM ----------
 ESM_INDEX_CSV="/dapustor/nilufer/ProteinMPNN/esm_emb/layer33/Amylase/2_to_Many_embedding_index.csv"
@@ -71,10 +70,10 @@ for bn in "${BACKBONE_NOISES[@]}"; do
     "$PYTHON_BIN" "$SCRIPT"
     --path_for_outputs "$OUT_DIR"
     --csv_path_train "$CSV_PATH_TRAIN"
-    --train_pos_seq_coord_path "${PROTEINMPNN}/Datasets/Amylase/structure"
+    --train_pos_seq_coord_path "${BASE}/Datasets/Amylase/structure"
     --flip2_pdb_id 1UA7_A
-    --ce_csv_path_train "${PROTEINMPNN}/train_protein_mpnn_final.csv"
-    --ce_pos_seq_coord_path "${PROTEINMPNN}/train_pos_seq_coords_with_mask"
+    --ce_csv_path_train "${BASE}/Datasets/train_protein_mpnn_final.csv"
+    --ce_pos_seq_coord_path "/dapustor/nilufer/ProteinMPNN/FINAL/PIF/train_pos_seq_coords_with_mask"
     --num_epochs 50
     --flip2_minibatch_size 15
     --max_pairs_per_step 12
@@ -87,8 +86,8 @@ for bn in "${BACKBONE_NOISES[@]}"; do
     --save_model_every_n_epochs 1
     --onthefly_pairs_per_step 12
     --real_pairs_per_step "$REAL_PAIRS_PER_STEP"
-    --positive_pool_csv "$POSITIVE_POOL_CSV"
-    --real_negative_csv "$REAL_NEGATIVE_CSV"
+    --positive_pool_csv "$CSV_PATH_TRAIN"
+    --synthetic_negative_csv "$SYNTHETIC_NEGATIVE_CSV"
     --positive_threshold "$POSITIVE_THRESHOLD"
     --use_esm_film
     --esm_dim "$ESM_DIM"
@@ -111,8 +110,8 @@ for bn in "${BACKBONE_NOISES[@]}"; do
   echo "=========================================="
   echo "Running experiment: ${REAL_PAIR_NAME}"
   echo "Backbone noise    : ${bn}"
-  echo "Positive pool CSV : ${POSITIVE_POOL_CSV}"
-  echo "Real negative CSV : ${REAL_NEGATIVE_CSV}"
+  echo "Positive pool CSV : ${CSV_PATH_TRAIN}"
+  echo "Synthetic negative CSV : ${SYNTHETIC_NEGATIVE_CSV}"
   echo "ESM index         : ${ESM_INDEX_CSV}"
   echo "ESM dimension     : ${ESM_DIM}"
   echo "Activity weighting: ${USE_ACTIVITY_WEIGHTING} (tau=${RELEVANCE_TAU}, alpha=${RELEVANCE_ALPHA})"

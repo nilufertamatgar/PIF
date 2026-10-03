@@ -7,13 +7,13 @@
 
 source activate mlfold
 MODE="Multi"
-MODEL="Nucb_Case_3_lm_1_last"
-MODEL_WEIGHTS="/dapustor/nilufer/ProteinMPNN/New_training/NuCB/Case_3_lm_1_bn001/model_weights"
-MODEL_NAME="epoch_last"
+MODEL="PIF"
+MODEL_WEIGHTS="/PIF/Amylase/2_to_Many_PIF_check_bn001/model_weights"
+MODEL_NAME="best"
 
-folder_with_pdbs="/dapustor/nilufer/ProteinMPNN/Sampled_Sequences/Pretrained/${MODE}_Chain"
+folder_with_pdbs="/PIF/ProteinMPNN/Sampled_Sequences/Pretrained/${MODE}_Chain"
 
-output_dir="/dapustor/nilufer/ProteinMPNN/Sampled_Sequences/${MODEL}/${MODE}"
+output_dir="/ProteinMPNN/Sampled_Sequences/${MODEL}/${MODE}"
 
 if [ ! -d $output_dir ]
 then
@@ -22,9 +22,9 @@ fi
 
 path_for_parsed_chains=$output_dir"/parsed_pdbs.jsonl"
 
-python /dapustor/nilufer/ProteinMPNN/helper_scripts/parse_multiple_chains.py --input_path=$folder_with_pdbs --output_path=$path_for_parsed_chains
+python /PIF/ProteinMPNN/Finetune_codes/parse_multiple_chains.py --input_path=$folder_with_pdbs --output_path=$path_for_parsed_chains
 
-python /dapustor/nilufer/ProteinMPNN/FiLM_proteinMPNN_run.py \
+python /PIF/ProteinMPNN/Finetune_codes/FiLM_proteinMPNN_run.py \
         --path_to_model_weights "$MODEL_WEIGHTS" \
         --model_name "$MODEL_NAME" \
         --jsonl_path $path_for_parsed_chains \

@@ -561,7 +561,7 @@ def main(args):
     flip2_train_rows_balanced = build_upsampled_dataset(flip2_train_rows)
     flip2_val_rows_balanced   = build_upsampled_dataset(flip2_val_rows)   # optional for val
     positive_pool = PositiveSequencePool(csv_file=args.positive_pool_csv,positive_threshold=args.positive_threshold,)
-    negative_pool = NegativeSequencePool(csv_file=args.real_negative_csv)    
+    negative_pool = NegativeSequencePool(csv_file=args.synthetic_negative_csv)    
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s [%(levelname)s] %(message)s",
@@ -1390,7 +1390,7 @@ if __name__ == "__main__":
     argparser.add_argument("--real_pairs_per_step", type=int, default=2)
     argparser.add_argument("--onthefly_pairs_per_step", type=int, default=8)
     argparser.add_argument("--positive_pool_csv",type=str,default="/dapustor/nilufer/ProteinMPNN/flip2_data/imine_reductase_three_to_many.csv", )
-    argparser.add_argument("--real_negative_csv",type=str,default="/dapustor/nilufer/ProteinMPNN/flip2_data/inactive_seq_three_mutations.csv",)
+    argparser.add_argument("--synthetic_negative_csv",type=str,default="/dapustor/nilufer/ProteinMPNN/flip2_data/Synthetic_neg.csv",)
     argparser.add_argument("--positive_threshold",type=float,default=0.5)
     argparser.add_argument("--num_real_pairs",type=int,default=3,)
     argparser.add_argument("--esm_index_csv", type=str, default=None)
