@@ -10,13 +10,13 @@ import matplotlib.pyplot as plt
 # ============================================================
 # USER SETTINGS
 # ============================================================
-DATASET="NuCB"
+DATASET="Amylase"
 # input_csv = "/dapustor/nilufer/ProteinMPNN/flip2_data/csvs/imine_reductase_two_to_many.csv"  # Input sequences file
 input_csv = "/dapustor/nilufer/ProteinMPNN/NuCB/csvs/base_two_to_many.csv"  # Input sequences file-- NuCB
 # input_csv = "/dapustor/nilufer/ProteinMPNN/Trbp/csvs/base_two_to_many.csv"    #Trbp
 # input_csv = f"/dapustor/nilufer/ProteinMPNN/{DATASET}/csvs/base_two_to_many.csv"  #Amylase
 
-EXPERIMENT = "Case_3"  # name of the output directory
+EXPERIMENT = "PIF"  # name of the output directory
 SPLIT = "test"  # test, valid, train
 SCORE_SPLIT = "Test"  # Test, Train, Valid
 split_to_analyze = SPLIT
@@ -29,111 +29,11 @@ models = [
         "name": "ProteinMPNN_base_020",
         "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/NuCB/Base_02/{SCORE_SPLIT}_Score_Inference",
     },
-    # {
-    #     "name": "SPPO",
-    #     "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/SPPO/{SCORE_SPLIT}_Score_Inference",
-    # },
     
-    # {
-    #     "name": "FPA",
-    #     "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/old/FPA_no_real_neg/{SCORE_SPLIT}_Score_Inference",
-    # },
-    # {
-    #     "name": "FPA_no_co",
-    #     "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/old/FPA_no_co/{SCORE_SPLIT}_Score_Inference",
-    # },
-   
-    # {
-    #     "name": "FPA_no_film",
-    #     "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/old/FPA_real_neg/{SCORE_SPLIT}_Score_Inference",
-    # },
-    {
-        "name": "CPO_paper",
-        "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/CPO_paper/{SCORE_SPLIT}_Score_Inference",
-    },
-     {
-        "name": "Case_3_lambda_1",
-        "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/Case_3_lm_1/{SCORE_SPLIT}_Score_Inference",
-    },
-    {
-        "name": "Case_3_lambda_05",
-        "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/Case_3_lm_05/{SCORE_SPLIT}_Score_Inference",
-    },
-    {
-        "name": "Case_3_lambda_01",
-        "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/Case_3_lm_01/{SCORE_SPLIT}_Score_Inference",
-    },
-    {
-        "name": "Case_3_lambda_1_last",
-        "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/Case_3_lm_1_epoch_last/{SCORE_SPLIT}_Score_Inference",
-    },
-    {
-        "name": "Case_3_lambda_01_last",
-        "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/Case_3_lm_01_epoch_last/{SCORE_SPLIT}_Score_Inference",
-    },
-
-
+    
    
 ]
 
-# # IRED
-# models = [
-#     {
-#         "name": "ProteinMPNN_base_020",
-#         "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/flip2_data/base_02_output/{SCORE_SPLIT}_Score_Inference",
-#     },
-#     {
-#         "name": "SPPO",
-#         "score_base_dir":f"/dapustor/nilufer/ProteinMPNN/New_training/IRED_Inference/SPPO/{SCORE_SPLIT}_Score_Inference",
-#     },
-#     {
-#         "name": "FPA",
-#         "score_base_dir":f"/dapustor/nilufer/ProteinMPNN/New_training/IRED_Inference/FPA_no_real_neg/{SCORE_SPLIT}_Score_Inference",
-#     },
-#     {
-#         "name": "FPA_no_co",
-#         "score_base_dir":f"/dapustor/nilufer/ProteinMPNN/New_training/IRED_Inference/FPA_no_co/{SCORE_SPLIT}_Score_Inference",
-#     },
-    
-#     {
-#         "name":"FPA_no_film",
-#         "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/IRED_Inference/FPA_real_neg/{SCORE_SPLIT}_Score_Inference",
-#     },
-#     {
-#          "name":"CPO",
-#          "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/flip2_data/FiLM_MLP_lr_5e-3_bn001/{SCORE_SPLIT}_Score_Inference",
-#     }
-# ]
-
-#Trbp
-# models = [
-#     {
-#         "name": "ProteinMPNN_base_020",
-#         "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/Trbp/Base_02/{SCORE_SPLIT}_Score_Inference",
-#     },
-#     {
-#         "name": "SPPO",
-#         "score_base_dir":f"/dapustor/nilufer/ProteinMPNN/New_training/Trbp_Inference/FPA_SPPO/{SCORE_SPLIT}_Score_Inference",
-#     },
-
-#     {
-#         "name": "FPA",
-#         "score_base_dir":f"/dapustor/nilufer/ProteinMPNN/New_training/Trbp_Inference/FPA_no_real_neg/{SCORE_SPLIT}_Score_Inference",
-#     },
-#     {
-#         "name": "FPA_no_co",
-#         "score_base_dir":f"/dapustor/nilufer/ProteinMPNN/New_training/Trbp_Inference/FPA_no_co/{SCORE_SPLIT}_Score_Inference",
-#     },
-
-#     {
-#         "name":"FPA_no_film",
-#         "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/Trbp_Inference/FPA_real_neg/{SCORE_SPLIT}_Score_Inference",
-#     },
-#     {
-#          "name":"CPO",
-#          "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/Trbp/FiLM_Act_neg/{SCORE_SPLIT}_Score_Inference",
-#     }
-# ]
 
 
 

@@ -10,13 +10,13 @@ import matplotlib.pyplot as plt
 # ============================================================
 # USER SETTINGS
 # ============================================================
-DATASET ="NuCB"
+DATASET ="Amylase"
 # input_csv = "/dapustor/nilufer/ProteinMPNN/flip2_data/csvs/imine_reductase_two_to_many.csv"  # IRED
 input_csv = "/dapustor/nilufer/ProteinMPNN/NuCB/csvs/base_two_to_many.csv"  # NuCB
 # input_csv = "/dapustor/nilufer/ProteinMPNN/Trbp/csvs/base_two_to_many.csv"    # Trbp
 # input_csv = "/dapustor/nilufer/ProteinMPNN/Amylase/csvs/base_two_to_many.csv"  # Amylase
 
-EXPERIMENT = "Case_2"
+EXPERIMENT = "PIF"  # name of the output directory
 SPLIT = "test"
 SCORE_SPLIT = "Test"
 split_to_analyze = SPLIT
@@ -28,63 +28,7 @@ models = [
         "name": "ProteinMPNN_base_020",
         "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/NuCB/Base_02/{SCORE_SPLIT}_Score_Inference",
     },
-    # {
-    #     "name": "SPPO",
-    #     "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/SPPO/{SCORE_SPLIT}_Score_Inference",
-    # },
-    # {
-    #     "name": "FPA",
-    #     "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/old/FPA_no_real_neg/{SCORE_SPLIT}_Score_Inference",
-    # },
-    # {
-    #     "name": "FPA_no_co",
-    #     "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/old/FPA_no_co/{SCORE_SPLIT}_Score_Inference",
-    # },
-    # {
-    #     "name": "FPA_no_film",
-    #     "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/old/FPA_real_neg/{SCORE_SPLIT}_Score_Inference",
-    # },
-    {
-        "name": "CPO",
-        "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/CPO_paper/{SCORE_SPLIT}_Score_Inference",
-    },
-    # {
-    #     "name": "Case_3_lambda_1",
-    #     "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/Case_3_lm_1/{SCORE_SPLIT}_Score_Inference",
-    # },
-    # {
-    #     "name": "Case_3_lambda_05",
-    #     "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/Case_3_lm_05/{SCORE_SPLIT}_Score_Inference",
-    # },
-    # {
-    #     "name": "Case_3_lambda_01",
-    #     "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/Case_3_lm_01/{SCORE_SPLIT}_Score_Inference",
-    # },
-    # {
-    #     "name": "Case_3_lambda_1_last",
-    #     "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/Case_3_lm_1_epoch_last/{SCORE_SPLIT}_Score_Inference",
-    # },
-    # {
-    #     "name": "Case_3_lambda_01_last",
-    #     "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/Case_3_lm_01_epoch_last/{SCORE_SPLIT}_Score_Inference",
-    # },
 
-    {
-        "name": "Case_2_lambda_1",
-        "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/Case_2_lm_1/{SCORE_SPLIT}_Score_Inference",
-    },
-    {
-        "name": "Case_2_lambda_05",
-        "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/Case_2_lm_05/{SCORE_SPLIT}_Score_Inference",
-    },
-    {
-        "name": "Case_2_lambda_01",
-        "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/Case_2_lm_01/{SCORE_SPLIT}_Score_Inference",
-    },
-    {
-        "name": "Case_2_lambda_1_last",
-        "score_base_dir": f"/dapustor/nilufer/ProteinMPNN/New_training/NuCB_Inference/Case_2_lm_1_epoch_last/{SCORE_SPLIT}_Score_Inference",
-    },
 
 ]
 
@@ -103,8 +47,8 @@ topk_values = [10, 100,176]
 # THIS dataset. A quantile guess does not match the "exceeds wild-type"
 # definition, so the script raises an error if this is left as None.
 
-# ACTIVE_THRESHOLD = 0.155  # Amylase wild-type activity score
-ACTIVE_THRESHOLD = 1  # NuCB
+ACTIVE_THRESHOLD = 0.155  # Amylase wild-type activity score
+# ACTIVE_THRESHOLD = 1  # NuCB
 # ACTIVE_THRESHOLD = 1  # Trbp
 # ACTIVE_THRESHOLD = -0.0015  # IRED
 
