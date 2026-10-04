@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT="/home/proif/nilufer/ESM_IF/finetune_code/sample.py"
+SCRIPT="PIF/ESM_IF/Finetune_code/sample.py"
 ts="$(date +"%Y%m%d_%H%M%S")"
 
 # MODEL_ID="20260101_093412" # CHANGE

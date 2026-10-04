@@ -21,7 +21,7 @@ DEVICE="cuda:0"
 BASE_DIR="/home/proif/nilufer/ESM_IF/${DATASET}"
 FASTA_DIR="${BASE_DIR}/fasta_files"
 
-SCRIPT="/home/proif/nilufer/ESM_IF/finetune_code/Inference_FiLM.py"
+SCRIPT="PIF/ESM_IF/Finetune_code/Inference_FiLM.py"
 
 TARGET="${DATASET}"
 MODE="singlechain"

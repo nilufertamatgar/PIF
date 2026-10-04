@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT="/home/proif/nilufer/ESM_IF/finetune_code/Nucb_classify.py"
+SCRIPT="PIF/ESM_IF/Finetune_code/PIF_classi.py"
 
 DEVICE="cuda:0"
 EPOCHS=50
