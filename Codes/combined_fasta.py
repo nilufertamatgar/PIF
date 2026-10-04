@@ -1,8 +1,8 @@
 import pandas as pd
 from pathlib import Path
 
-INPUT_CSV = "/dapustor/nilufer/ProteinMPNN/flip2_data/csvs/imine_reductase_two_to_many.csv"
-OUTPUT_DIR = Path("/dapustor/nilufer/ProteinMPNN/esm_emb/IRED_fastas")
+INPUT_CSV = "PIF/Datasets/IRED/csvs/base_two_to_many.csv"
+OUTPUT_DIR = Path("PIF/Datasets/IRED/fastas")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 df = pd.read_csv(INPUT_CSV)
