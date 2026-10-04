@@ -73,7 +73,7 @@ for bn in "${BACKBONE_NOISES[@]}"; do
     --train_pos_seq_coord_path "${BASE}/Datasets/Amylase/structure"
     --flip2_pdb_id 1UA7_A
     --ce_csv_path_train "${BASE}/Datasets/train_protein_mpnn_final.csv"
-    --ce_pos_seq_coord_path "/dapustor/nilufer/ProteinMPNN/FINAL/PIF/train_pos_seq_coords_with_mask"
+    --ce_pos_seq_coord_path "/FINAL/PIF/train_pos_seq_coords_with_mask"
     --num_epochs 50
     --flip2_minibatch_size 15
     --max_pairs_per_step 12

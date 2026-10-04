@@ -5,10 +5,11 @@ This directory contains the **ProteinMPNN implementation of Precision Inverse Fo
 The ProteinMPNN pipeline includes:
 
 * ProteinMPNN environment setup
+* Structure preprocessing (`.pt` file generation)
 * Preference-based model finetuning
 * Sequence inference and scoring
 * Sampling from pretrained ProteinMPNN models test set
-* Evaluation using Top-K metrics and AUROC
+* Evaluation using Top-K metrics, AUROC, sequence recovery and perplexity
 
 The **preprocessing procedures and dataset descriptions** are documented separately in the main PIF README, as these components are shared across the ProteinMPNN and ESM-IF implementations.
 
@@ -29,6 +30,10 @@ ProteinMPNN/
 │   ├── Finetune_PIF.py
 │   ├── FiLM_proteinMPNN_run.py
 │   └── ...
+│
+├── auxilary_codes/
+│   ├── create_pt.py
+│   └── rec_plex.py
 │
 ├── Evaluation/
 │   └── ...
@@ -65,6 +70,24 @@ The environment contains the dependencies required for ProteinMPNN, model finetu
 ## 2. Finetuning
 
 The ProteinMPNN implementation provides two finetuning pipelines.
+
+### 2.0 Preprocessing — Generating `.pt` Structure Files
+
+Before finetuning, the protein structure files must be converted to `.pt` format. This is done using:
+
+```text
+/PIF/ProteinMPNN/auxilary_codes/create_pt.py
+```
+
+Run:
+
+```bash
+python /PIF/ProteinMPNN/auxilary_codes/create_pt.py
+```
+
+The script processes the PDB structure files for the respective dataset and generates the corresponding `.pt` files required for ProteinMPNN finetuning and inference.
+
+---
 
 ### 2.1 Amylase, IRED and TrpB
 
@@ -241,9 +264,32 @@ The evaluation pipeline includes:
 
 * **Top-K metrics**
 * **AUROC (Area Under the Receiver Operating Characteristic Curve)**
-* **SEQUENCE_RECOVERY AND PERPLEXITY**
+* **Sequence Recovery and Perplexity**
 
 These metrics are used to evaluate sequence ranking and model performance across the different ProteinMPNN experiments.
+
+---
+
+### 5.1 Sequence Recovery and Perplexity
+
+Sequence recovery and perplexity for the test set can be evaluated using:
+
+```text
+/PIF/ProteinMPNN/auxilary_codes/rec_plex.py
+```
+
+Run:
+
+```bash
+python /PIF/ProteinMPNN/auxilary_codes/rec_plex.py
+```
+
+This script evaluates:
+
+* **Sequence Recovery** — the fraction of residues correctly predicted by the model
+* **Perplexity** — a measure of how well the model predicts the test sequences given their structures
+
+These metrics are computed on the test set sequences using the trained or pretrained ProteinMPNN model.
 
 ---
 
@@ -253,6 +299,10 @@ The overall ProteinMPNN workflow is:
 
 ```text
                  Protein Structures
+                        │
+                        ▼
+              Preprocessing (.pt files)
+               auxilary_codes/create_pt.py
                         │
                         ▼
                 ProteinMPNN Setup
@@ -281,9 +331,13 @@ The overall ProteinMPNN workflow is:
                         │
                         ▼
                     Evaluation
-                  ┌─────┴─────┐
-                  ▼           ▼
-                Top-K        AUROC
+               ┌────────┴────────┐
+               ▼                 ▼
+            Top-K              AUROC
+                        │
+                        ▼
+           Sequence Recovery & Perplexity
+              auxilary_codes/rec_plex.py
 ```
 
 A separate workflow is available for pretrained ProteinMPNN sequence sampling:
@@ -305,15 +359,17 @@ Sequence Recovery Evaluation
 
 ## 7. Quick Reference
 
-| Task                      | Dataset / Model     | Script                        |
-| ------------------------- | ------------------- | ----------------------------- |
-| Environment setup         | ProteinMPNN         | `mlfold_env.yml`              |
-| Finetuning                | Amylase, IRED, TrpB | `Scripts/PIF.sh`              |
-| Finetuning                | NucB                | `Scripts/PIF_classi.sh`       |
-| Inference / scoring       | Amylase, IRED, TrpB | `Scripts/Inference.sh`        |
-| Inference / scoring       | NucB                | `Scripts/Inference_classi.sh` |
-| Pretrained model sampling | ProteinMPNN         | `Scripts/sample.sh`           |
-| Evaluation                | ProteinMPNN         | `Evaluation/`                 |
+| Task                           | Dataset / Model      | Script                          |
+| ------------------------------ | -------------------- | ------------------------------- |
+| Environment setup              | ProteinMPNN          | `mlfold_env.yml`                |
+| `.pt` file generation          | All datasets         | `auxilary_codes/create_pt.py`   |
+| Finetuning                     | Amylase, IRED, TrpB  | `Scripts/PIF.sh`                |
+| Finetuning                     | NucB                 | `Scripts/PIF_classi.sh`         |
+| Inference / scoring            | Amylase, IRED, TrpB  | `Scripts/Inference.sh`          |
+| Inference / scoring            | NucB                 | `Scripts/Inference_classi.sh`   |
+| Pretrained model sampling      | ProteinMPNN          | `Scripts/sample.sh`             |
+| Evaluation                     | ProteinMPNN          | `Evaluation/`                   |
+| Sequence recovery & perplexity | ProteinMPNN          | `auxilary_codes/rec_plex.py`    |
 
 ---
 
@@ -323,4 +379,5 @@ Sequence Recovery Evaluation
 * Dataset-specific paths and experimental configurations are defined in the corresponding shell scripts.
 * The ProteinMPNN implementation uses ESM embeddings for ESM-FiLM conditioning where configured.
 * NucB uses a separate categorical-label training and inference pipeline.
+* The `.pt` structure files must be generated using `create_pt.py` before running finetuning or inference.
 * Model checkpoints, large datasets, and generated outputs are not necessarily included in the repository and should be configured according to the local environment.

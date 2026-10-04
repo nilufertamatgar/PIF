@@ -16,12 +16,12 @@ from entmax import sparsemax
 import esm
 from esm.inverse_folding.util import CoordBatchConverter
 from esm.inverse_folding.util import load_structure, extract_coords_from_structure
-from esm.inverse_folding.gvp_transformer import ESMIFFiLM
+from gvp_transformer import ESMIFFiLM
 sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 
 from utils import set_seed, make_logger, ensure_output_paths
 from dataset import ESMIFPreferenceDataset, collate_fn
-from model_utils_ori import prepare_input, forward_logits, disable_dropout
+from model_utils import prepare_input, forward_logits, disable_dropout
 from train_utils import build_optimizer, build_scheduler, save_checkpoint, load_checkpoint, save_config, EarlyStopping
 from reference_precompute import load_logits_pt
 from flip2_utils import build_preference_pairs_from_batch, ImineReductaseDataset, ESMIFCEDataset,get_coords_and_sequence,sppo_collate_fn,ce_collate_fn, preference_accuracy,build_random_recombinant_pairs
@@ -291,7 +291,6 @@ def get_sppo_metrics(
         average_log_prob=True,
         mask=critical_mask,
     )
-         
     use_critical = str(loss_config.get("name", "mask_sppo")).startswith("mask")
 
     if use_critical:
@@ -318,7 +317,7 @@ def get_sppo_metrics(
             ce_inputs=None,
             reference_free=(ref_mode == "none"),
         )
-    
+
 
     # -------------------------
     # Accuracies
@@ -391,31 +390,17 @@ def main(args):
     # ============================================================
 
     # SPPO dataset
-    train_sppo_ds = ImineReductaseDataset(
-    args.sppo_csv,
-    split="train"
-)
+    train_sppo_ds = ImineReductaseDataset(args.sppo_csv,split="train")
 
-    val_sppo_ds = ImineReductaseDataset(
-        args.sppo_csv,
-        split="valid"
-    )
+    val_sppo_ds = ImineReductaseDataset(args.sppo_csv,split="valid")
 
     # CE dataset
-    train_ce_ds = ESMIFCEDataset(
-        args.ce_train_pdb_paths,
-        args.ce_train_csv,
-    )
+    train_ce_ds = ESMIFCEDataset(args.ce_train_pdb_paths,args.ce_train_csv,)
 
-    real_neg_pool = RecombinantNegativePool(
-        args.real_negative_csv
-    )
+    real_neg_pool = RecombinantNegativePool(args.real_negative_csv)
 
-    # positive_pool = PositiveSequencePool(
-    #     args.sppo_csv,
-    #     threshold=args.positive_threshold,
-    # )
-    positive_pool = PositiveSequencePoolTopQuantile(csv_file=args.sppo_csv, top_fraction=0.15,)
+    positive_pool = PositiveSequencePool(args.sppo_csv,threshold=args.positive_threshold,)
+    # positive_pool = PositiveSequencePoolTopQuantile(csv_file=args.sppo_csv, top_fraction=0.05,)
 
 
     log(f"SPPO train size: {len(train_sppo_ds)}")
