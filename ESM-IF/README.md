@@ -312,10 +312,10 @@ The overall ESM-IF workflow is:
             auxiliary_codes/rec_plex.py
 ```
 
-A separate workflow is available for pretrained ESM-IF sequence sampling:
+A separate workflow is available for pretrained ESM-IF test set's sequence sampling:
 
 ```text
-Pretrained ESM-IF
+    Model
        │
        ▼
    sample.sh
